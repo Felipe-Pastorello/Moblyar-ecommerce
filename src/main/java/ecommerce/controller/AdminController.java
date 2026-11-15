@@ -9,11 +9,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import org.springframework.http.ResponseEntity;
+import java.util.Map;
 
 @Controller
 public class AdminController {
@@ -84,35 +85,25 @@ public class AdminController {
     }
 
     @PostMapping("/admin/pedidos/{id}/status")
-    public String atualizarStatus(
-            @PathVariable Long id,
-            @RequestParam String novoStatus,
-            @RequestParam(required = false) String busca,
-            @RequestParam(required = false) String status,
-            @RequestParam(required = false) String dataInicio,
-            @RequestParam(required = false) String dataFim,
-            @RequestParam(required = false) String precoMin,
-            @RequestParam(required = false) String precoMax,
-            @RequestParam(defaultValue = "0") int pagina,
-            RedirectAttributes redirectAttributes) {
+    @ResponseBody
+    public ResponseEntity<Map<String, String>> atualizarStatus(@PathVariable Long id, @RequestParam String novoStatus) {
 
         try {
             StatusPedido statusPedido = StatusPedido.valueOf(novoStatus);
 
             pedidoService.atualizarStatus(id, statusPedido);
 
-            redirectAttributes.addFlashAttribute(
-                    "sucesso", "Status do pedido atualizado com sucesso."
-            );
+            return ResponseEntity.ok(Map.of(
+                    "sucesso", "Status do pedido atualizado com sucesso.",
+                    "status", statusPedido.name()
+            ));
 
-        } catch (IllegalArgumentException e) {
-            redirectAttributes.addFlashAttribute(
-                    "erro", "Não foi possível atualizar o status do pedido."
-            );
+        } catch (IllegalArgumentException | IllegalStateException e) {
+
+            return ResponseEntity.badRequest().body(Map.of(
+                    "erro", e.getMessage()
+            ));
         }
-
-        return montarRedirect(busca, status, dataInicio, dataFim, precoMin, precoMax, pagina
-        );
     }
 
     private String montarRedirect(String busca, String status, String dataInicio, String dataFim, String precoMin, String precoMax, int pagina) {

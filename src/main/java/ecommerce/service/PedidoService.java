@@ -229,9 +229,7 @@ public class PedidoService {
     public void atualizarStatus(Long pedidoId, StatusPedido novoStatus) {
 
         if (novoStatus == null) {
-            throw new IllegalArgumentException(
-                    "Selecione um status válido."
-            );
+            throw new IllegalArgumentException("Selecione um status válido.");
         }
 
         Pedidos pedido = pedidoRepository.findById(pedidoId)
@@ -242,24 +240,44 @@ public class PedidoService {
         StatusPedido statusAtual = pedido.getStatus();
 
         if (statusAtual == novoStatus) {
-            return;
-        }
-
-        if (statusAtual != StatusPedido.PENDENTE) {
             throw new IllegalStateException(
-                    "Não é possível alterar um pedido que já está "
-                            + statusAtual + "."
+                    "O pedido já está com esse status."
             );
         }
 
+        if (statusAtual == StatusPedido.CANCELADO || statusAtual == StatusPedido.EXPIRADO) {
+            throw new IllegalStateException(
+                    "Não é possível alterar um pedido que está " + statusAtual + "."
+            );
+        }
+
+        // CANCELADO e EXPIRADO são estados finais.
         if (novoStatus == StatusPedido.CANCELADO
                 || novoStatus == StatusPedido.EXPIRADO) {
 
             devolverEstoqueDoPedido(pedido);
+
+        } else {
+            // A trilha permite avançar ou retroceder somente uma etapa.
+            List<StatusPedido> etapas = List.of(
+                    StatusPedido.PENDENTE,
+                    StatusPedido.PAGO,
+                    StatusPedido.ENVIADO,
+                    StatusPedido.ENTREGUE
+            );
+
+            int indiceAtual = etapas.indexOf(statusAtual);
+            int indiceNovo = etapas.indexOf(novoStatus);
+
+            if (indiceAtual == -1 || indiceNovo == -1
+                    || Math.abs(indiceAtual - indiceNovo) != 1) {
+                throw new IllegalStateException(
+                        "Só é permitido avançar ou retroceder uma etapa por vez."
+                );
+            }
         }
 
         pedido.setStatus(novoStatus);
-
         pedidoRepository.save(pedido);
     }
 

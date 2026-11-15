@@ -9,6 +9,9 @@
     <link rel="stylesheet" th:href="@{/css/body.css}">
     <link rel="stylesheet" th:href="@{/css/GerenciarPedidos.css}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
 </head>
 
 <body style="background-color: #F1F0F5">
@@ -52,6 +55,12 @@
         <span th:text="${erro}"></span>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
+
+    <!--<div id="avisoStatus" class="alert d-none alert-dismissible fade show" role="alert">
+        <span id="avisoStatusTexto"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert">
+        </button>
+    </div>-->
 
     <!-- Filtros -->
     <div class="card pedido-filtros mb-4">
@@ -160,7 +169,8 @@
                     </td>
 
                     <td>
-                        <span class="badge pedido-status" th:classappend="${' status-' + #strings.toLowerCase(p.status.name())}" th:text="${p.status.name()}"></span>
+                        <span class="badge pedido-status" th:classappend="${' status-' + #strings.toLowerCase(p.status.name())}" th:text="${p.status.name()}" data-status-badge>
+                        </span>
                         <span th:if="${p.cancelamentoSolicitado}" class="badge text-bg-warning mt-1">
                             <i class="bi bi-exclamation-circle me-1"></i>
                             Cancelamento solicitado
@@ -168,25 +178,37 @@
                     </td>
 
                     <td>
-                        <form th:action="@{/admin/pedidos/{id}/status(id=${p.id})}" method="post" class="pedido-form-status">
+                        <div class="pedido-trilha"
+                             th:attr="data-status=${p.status.name()},data-url=@{/admin/pedidos/{id}/status(id=${p.id})}">
 
-                            <input type="hidden" name="busca" th:value="${busca}">
-                            <input type="hidden" name="status" th:value="${statusSelecionado}">
-                            <input type="hidden" name="dataInicio" th:value="${dataInicio}">
-                            <input type="hidden" name="dataFim" th:value="${dataFim}">
-                            <input type="hidden" name="precoMin" th:value="${precoMin}">
-                            <input type="hidden" name="precoMax" th:value="${precoMax}">
-                            <input type="hidden" name="pagina" th:value="${paginaPedidos.number}">
+                            <th:block th:if="${p.status.name() == 'PENDENTE' or p.status.name() == 'PAGO' or p.status.name() == 'ENVIADO' or p.status.name() == 'ENTREGUE'}">
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary pedido-seta"
+                                        data-direcao="-1"
+                                        aria-label="Retroceder etapa"
+                                        th:disabled="${p.status.name() == 'PENDENTE'}">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger pedido-seta"
+                                        data-direcao="1"
+                                        aria-label="Avançar etapa"
+                                        th:disabled="${p.status.name() == 'ENTREGUE'}">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger pedido-cancelar"
+                                        data-status-destino="CANCELADO"
+                                        title="Cancelar pedido">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                            </th:block>
 
-                            <select name="novoStatus" class="form-select form-select-sm" aria-label="Novo status do pedido" required>
-                                <option th:each="s : ${statusDisponiveis}" th:value="${s.name()}" th:text="${s.name()}" th:selected="${p.status == s}">
-                                </option>
-                            </select>
-
-                            <button type="submit" class="btn btn-sm btn-outline-danger mt-2 w-100">
-                                <i class="bi bi-check2 me-1"></i> Salvar
-                            </button>
-                        </form>
+                            <span th:if="${p.status.name() == 'CANCELADO' or p.status.name() == 'EXPIRADO'}" class="text-secondary small">
+                                <i class="bi bi-lock me-1"></i>
+                                Estado final
+                            </span>
+                        </div>
                     </td>
                 </tr>
 
@@ -235,32 +257,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    document.querySelectorAll(".pedido-form-status").forEach(form => {
-        form.addEventListener("submit", event => {
-            const select = form.querySelector('select[name="novoStatus"]');
-            if (!select.value) {
-                event.preventDefault();
-                return;
-            }
-
-            if (!confirm("Deseja realmente atualizar o status deste pedido?")) {
-                event.preventDefault();
-            }
-        });
-    });
-
-    const dataInicio = document.getElementById("dataInicio");
-    const dataFim = document.getElementById("dataFim");
-
-    dataInicio.addEventListener("change", () => {
-        dataFim.min = dataInicio.value;
-    });
-
-    dataFim.addEventListener("change", () => {
-        dataInicio.max = dataFim.value;
-    });
-</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script th:src="@{/js/pedidos.js}" defer></script>
 
 </body>
 </html>

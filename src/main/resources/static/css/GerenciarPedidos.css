@@ -122,6 +122,54 @@
     box-shadow: 0 0 0 0.2rem rgba(217, 0, 0, 0.1);
 }
 
+/* Trilha de status dos pedidos */
+
+.pedido-trilha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 125px;
+}
+
+.pedido-trilha .pedido-seta,
+.pedido-trilha .pedido-cancelar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.pedido-trilha .pedido-seta:not(:disabled):hover {
+    color: #fff;
+    background-color: #d90000;
+    border-color: #d90000;
+}
+
+.pedido-trilha .pedido-cancelar:hover {
+    color: #fff;
+    background-color: #842029;
+    border-color: #842029;
+}
+
+.pedido-trilha button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.pedido-trilha button i {
+    font-size: 14px;
+}
+
+.pedido-status.status-expirado {
+    color: #555;
+    background-color: #e5e5e5;
+}
+
 @media (max-width: 575.98px) {
     .pedido-paginacao {
         align-items: flex-start !important;
