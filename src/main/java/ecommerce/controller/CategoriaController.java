@@ -16,10 +16,7 @@ public class CategoriaController {
     private final CategoriaService service;
     private final ProdutoService produtoService;
 
-    public CategoriaController(
-            CategoriaService service,
-            ProdutoService produtoService) {
-
+    public CategoriaController(CategoriaService service, ProdutoService produtoService) {
         this.service = service;
         this.produtoService = produtoService;
     }
@@ -27,15 +24,8 @@ public class CategoriaController {
     @GetMapping
     public String listar(Model model) {
 
-        model.addAttribute(
-                "categorias",
-                service.listAll()
-        );
-
-        model.addAttribute(
-                "produtosSemCategoria",
-                produtoService.buscarSemCategoria()
-        );
+        model.addAttribute("categorias", service.listAll());
+        model.addAttribute("produtosSemCategoria", produtoService.buscarSemCategoria());
 
         return "admin/categorias/list";
     }
@@ -71,11 +61,8 @@ public class CategoriaController {
     }
 
     @GetMapping("/existe")
-    @ResponseBody
-    public boolean existeNome(
-            @RequestParam String nome,
-            @RequestParam(required = false) Long id) {
-
+    @ResponseBody //Não procurar template com o nome, gera JSON direto
+    public boolean existeNome(@RequestParam String nome, @RequestParam(required = false) Long id) {
         return service.existeNome(nome, id);
     }
 }

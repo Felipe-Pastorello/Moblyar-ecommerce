@@ -24,6 +24,7 @@ public class BuscaController {
         this.categoriaService = categoriaService;
     }
 
+    //Requisição para busca na tela de busca de produtos
     @GetMapping("/buscar")
     public String buscar(
 
@@ -43,16 +44,7 @@ public class BuscaController {
 
             Model model) {
 
-        Page<Produto> produtos =
-                produtoService.buscarProdutos(
-                        nome,
-                        categoriaId,
-                        precoMin,
-                        precoMax,
-                        disponivel,
-                        pagina,
-                        ordenar
-                );
+        Page<Produto> produtos = produtoService.buscarProdutos(nome, categoriaId, precoMin, precoMax, disponivel, pagina, ordenar);
 
         model.addAttribute("produtos", produtos);
 

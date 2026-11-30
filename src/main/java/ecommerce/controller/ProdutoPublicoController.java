@@ -17,10 +17,7 @@ public class ProdutoPublicoController {
     }
 
     @GetMapping("/produto/{id}")
-    public String visualizarProduto(
-            @PathVariable Long id,
-            Model model) {
-
+    public String visualizarProduto(@PathVariable Long id, Model model) {
         Produto produto = service.getById(id);
 
         if (produto == null) {

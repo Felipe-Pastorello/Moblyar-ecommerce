@@ -24,10 +24,7 @@ public class UsuarioController {
     private final PedidoService pedidoService;
     private final EnderecoService enderecoService;
 
-    public UsuarioController(
-            UsuarioService service,
-            PedidoService pedidoService,
-            EnderecoService enderecoService) {
+    public UsuarioController(UsuarioService service, PedidoService pedidoService, EnderecoService enderecoService) {
         this.service = service;
         this.pedidoService = pedidoService;
         this.enderecoService = enderecoService;
@@ -45,13 +42,9 @@ public class UsuarioController {
     }
 
     @PostMapping("/cadastro")
-    public String cadastrar(
-            @ModelAttribute Usuario usuario,
-            @RequestParam String confirmarSenha,
-            Model model) {
+    public String cadastrar(@ModelAttribute Usuario usuario, @RequestParam String confirmarSenha, Model model) {
 
-        if (usuario.getSenha() == null
-                || !usuario.getSenha().equals(confirmarSenha)) {
+        if (usuario.getSenha() == null || !usuario.getSenha().equals(confirmarSenha)) {
             model.addAttribute("erro", "As senhas não coincidem.");
             return "usuario/cadastro";
         }
@@ -135,10 +128,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/perfil/enderecos/novo")
-    public String novoEndereco(
-            Authentication authentication,
-            Model model) {
-
+    public String novoEndereco(Authentication authentication, Model model) {
         if (usuarioAutenticado(authentication) == null) {
             return "redirect:/login";
         }
@@ -150,11 +140,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/perfil/enderecos")
-    public String criarEndereco(
-            Authentication authentication,
-            @ModelAttribute Endereco endereco,
-            RedirectAttributes redirectAttributes) {
-
+    public String criarEndereco(Authentication authentication, @ModelAttribute Endereco endereco, RedirectAttributes redirectAttributes) {
         Usuario usuario = usuarioAutenticado(authentication);
 
         if (usuario == null) {
@@ -163,10 +149,8 @@ public class UsuarioController {
 
         try {
             enderecoService.criar(usuario.getEmail(), endereco);
-            redirectAttributes.addFlashAttribute(
-                    "sucesso",
-                    "Endereço cadastrado com sucesso."
-            );
+            redirectAttributes.addFlashAttribute("sucesso", "Endereço cadastrado com sucesso.");
+
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("erro", e.getMessage());
         }
@@ -176,7 +160,6 @@ public class UsuarioController {
 
     @GetMapping("/perfil/enderecos/{id}/editar")
     public String editarEndereco(@PathVariable Long id, Authentication authentication, Model model, RedirectAttributes redirectAttributes) {
-
         Usuario usuario = usuarioAutenticado(authentication);
 
         if (usuario == null) {
@@ -184,13 +167,10 @@ public class UsuarioController {
         }
 
         try {
-            model.addAttribute(
-                    "endereco",
-                    enderecoService.buscarDaConta(id, usuario.getEmail())
-            );
+            model.addAttribute("endereco", enderecoService.buscarDaConta(id, usuario.getEmail()));
             model.addAttribute("modoEdicao", true);
-
             return "usuario/endereco-form";
+
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("erro", e.getMessage());
             return "redirect:/perfil";
@@ -199,7 +179,6 @@ public class UsuarioController {
 
     @PostMapping("/perfil/enderecos/{id}")
     public String atualizarEndereco(@PathVariable Long id, Authentication authentication, @ModelAttribute Endereco endereco, RedirectAttributes redirectAttributes) {
-
         Usuario usuario = usuarioAutenticado(authentication);
 
         if (usuario == null) {
@@ -208,10 +187,8 @@ public class UsuarioController {
 
         try {
             enderecoService.atualizar(id, usuario.getEmail(), endereco);
-            redirectAttributes.addFlashAttribute(
-                    "sucesso",
-                    "Endereço atualizado com sucesso."
-            );
+            redirectAttributes.addFlashAttribute("sucesso", "Endereço atualizado com sucesso.");
+
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("erro", e.getMessage());
         }
@@ -221,7 +198,6 @@ public class UsuarioController {
 
     @PostMapping("/perfil/enderecos/{id}/excluir")
     public String excluirEndereco(@PathVariable Long id, Authentication authentication, RedirectAttributes redirectAttributes) {
-
         Usuario usuario = usuarioAutenticado(authentication);
 
         if (usuario == null) {
@@ -230,10 +206,8 @@ public class UsuarioController {
 
         try {
             enderecoService.excluir(id, usuario.getEmail());
-            redirectAttributes.addFlashAttribute(
-                    "sucesso",
-                    "Endereço removido com sucesso."
-            );
+            redirectAttributes.addFlashAttribute("sucesso", "Endereço removido com sucesso.");
+
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("erro", e.getMessage());
         }
@@ -242,9 +216,7 @@ public class UsuarioController {
     }
 
     private Usuario usuarioAutenticado(Authentication authentication) {
-        if (authentication == null
-                || !authentication.isAuthenticated()
-                || "anonymousUser".equals(authentication.getPrincipal())) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
             return null;
         }
 
@@ -253,7 +225,6 @@ public class UsuarioController {
 
     @PostMapping("/perfil/pedidos/{id}/cancelamento")
     public String solicitarCancelamento(@PathVariable Long id, Authentication authentication, RedirectAttributes redirectAttributes) {
-
         Usuario usuario = usuarioAutenticado(authentication);
 
         if (usuario == null) {
@@ -263,17 +234,11 @@ public class UsuarioController {
         try {
             pedidoService.solicitarCancelamento(id, usuario.getEmail());
 
-            redirectAttributes.addFlashAttribute(
-                    "sucesso",
-                    "Sua solicitação de cancelamento foi registrada."
-            );
+            redirectAttributes.addFlashAttribute("sucesso", "Sua solicitação de cancelamento foi registrada.");
 
         } catch (IllegalStateException | ResponseStatusException e) {
 
-            redirectAttributes.addFlashAttribute(
-                    "erro",
-                    e.getMessage()
-            );
+            redirectAttributes.addFlashAttribute("erro", e.getMessage());
         }
 
         return "redirect:/perfil?aba=pedidos";

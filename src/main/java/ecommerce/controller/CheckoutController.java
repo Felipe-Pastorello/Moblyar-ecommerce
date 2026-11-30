@@ -46,8 +46,7 @@ public class CheckoutController {
 
         Carrinho carrinho = carrinhoService.buscarCarrinho(email);
 
-        if (carrinho.getItens() == null ||
-                carrinho.getItens().isEmpty()) {
+        if (carrinho.getItens() == null || carrinho.getItens().isEmpty()) {
             return "redirect:/";
         }
 
@@ -71,17 +70,13 @@ public class CheckoutController {
     public String finalizar(@RequestParam Long enderecoId, @RequestParam(defaultValue = "0") BigDecimal freteValor, @RequestParam(required = false) String freteServico, Authentication authentication, RedirectAttributes redirectAttributes, HttpSession session) {
 
         try {
-            if (freteValor == null || freteValor.compareTo(BigDecimal.ZERO) < 0
-                    || freteServico == null || freteServico.isBlank()) {
+            if (freteValor == null || freteValor.compareTo(BigDecimal.ZERO) < 0 || freteServico == null || freteServico.isBlank()) {
                 throw new IllegalArgumentException(
                         "Selecione uma opção de frete válida antes de continuar."
                 );
             }
 
-            Pedidos pedido = pedidoService.criarPedido(
-                    authentication.getName(),
-                    enderecoId
-            );
+            Pedidos pedido = pedidoService.criarPedido(authentication.getName(), enderecoId);
 
             session.setAttribute("freteValor", freteValor);
             session.setAttribute("freteServico", freteServico);
@@ -90,11 +85,7 @@ public class CheckoutController {
             return "redirect:/checkout/pagamento/" + pedido.getId();
 
         } catch (RuntimeException e) {
-            redirectAttributes.addFlashAttribute(
-                    "erroCheckout",
-                    e.getMessage()
-            );
-
+            redirectAttributes.addFlashAttribute("erroCheckout", e.getMessage());
             return "redirect:/checkout";
         }
     }
@@ -109,6 +100,7 @@ public class CheckoutController {
                         )
                 );
 
+        //Verifica se o pedido pertence ao usuário
         if (!pedido.getUsuario().getEmail().equals(authentication.getName())) {
             throw new org.springframework.web.server.ResponseStatusException(
                     org.springframework.http.HttpStatus.FORBIDDEN
@@ -148,21 +140,13 @@ public class CheckoutController {
                 freteServico = (String) session.getAttribute("freteServico");
             }
 
-            String link = pedidoService.obterLinkPagamento(
-                    id,
-                    authentication.getName(),
-                    freteValor,
-                    freteServico
-            );
+            String link = pedidoService.obterLinkPagamento(id, authentication.getName(), freteValor, freteServico);
 
             return "redirect:" + link;
 
         } catch (RuntimeException e) {
             logger.error("Erro ao iniciar pagamento do pedido {}", id, e);
-
-            redirectAttributes.addFlashAttribute(
-                    "erroCheckout",
-                    "Não foi possível iniciar o pagamento: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("erroCheckout", "Não foi possível iniciar o pagamento: " + e.getMessage());
 
             return "redirect:/checkout/pagamento/" + id;
         }

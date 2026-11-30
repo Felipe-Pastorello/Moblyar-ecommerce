@@ -35,18 +35,14 @@ public class SecurityConfig {
             @Value("${admin.password}") String password) {
 
         return new InMemoryUserDetailsManager(
-                User.withUsername(username)
-                        .password(passwordEncoder.encode(password))
-                        .roles("ADMIN")
-                        .build()
+                User.withUsername(username).password(passwordEncoder.encode(password)).roles("ADMIN").build()
         );
     }
 
     // Contexto de sessão exclusivo do administrador
     @Bean
     public HttpSessionSecurityContextRepository adminSecurityContextRepository() {
-        HttpSessionSecurityContextRepository repository =
-                new HttpSessionSecurityContextRepository();
+        HttpSessionSecurityContextRepository repository = new HttpSessionSecurityContextRepository();
 
         repository.setSpringSecurityContextKey("ADMIN_SECURITY_CONTEXT");
 

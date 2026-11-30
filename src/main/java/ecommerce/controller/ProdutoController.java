@@ -33,9 +33,7 @@ public class ProdutoController {
     }
 
     @GetMapping
-    public String listProdutos(
-            @RequestParam(defaultValue = "0") int pagina,
-            Model model) {
+    public String listProdutos(@RequestParam(defaultValue = "0") int pagina, Model model) {
 
         var paginaProdutos = service.listAll(pagina);
 
@@ -47,8 +45,7 @@ public class ProdutoController {
     }
 
     @GetMapping("/delete/{id}")
-    public String deleteProduto(
-            @PathVariable Long id){
+    public String deleteProduto(@PathVariable Long id){
 
         service.delete(id);
 
@@ -56,19 +53,9 @@ public class ProdutoController {
     }
 
     @PostMapping("/save")
-    public String saveProduto(
-            Produto produto,
-
-            @RequestParam(value="categoriaIds", required=false)
-            List<Long> categoriaIds,
-
-            @RequestParam(value="arquivos", required=false)
-            MultipartFile[] arquivos)
-
-            throws Exception {
+    public String saveProduto(Produto produto, @RequestParam(value="categoriaIds", required=false) List<Long> categoriaIds, @RequestParam(value="arquivos", required=false) MultipartFile[] arquivos) throws Exception {
 
         boolean novoProduto = produto.getId() == null;
-
 
         if(produto.getId() != null){
             Produto existente = service.getById(produto.getId());
@@ -77,11 +64,8 @@ public class ProdutoController {
 
         // Categorias
         if(categoriaIds != null){
-
             produto.setCategorias(categoriaService.buscarPorIds(categoriaIds));
-
         }else{
-
             produto.setCategorias(List.of());
         }
 
@@ -96,8 +80,7 @@ public class ProdutoController {
 
                     String nomeArquivo = UUID.randomUUID() + "_" + arquivo.getOriginalFilename();
 
-                    arquivo.transferTo(
-                            new File(pastaUploads + nomeArquivo));
+                    arquivo.transferTo(new File(pastaUploads + nomeArquivo));
 
                     ImagemProduto img = new ImagemProduto();
 
@@ -118,8 +101,7 @@ public class ProdutoController {
     }
 
     @GetMapping("/status/{id}")
-    public String alterarStatus(
-            @PathVariable Long id){
+    public String alterarStatus(@PathVariable Long id){
 
         service.toggleStatus(id);
 
@@ -127,16 +109,11 @@ public class ProdutoController {
     }
 
     @GetMapping("/removerCategoria")
-    public String removerCategoria(
-            Long produtoId,
-            Long categoriaId){
-
-        Produto produto =
-                service.getById(produtoId);
+    public String removerCategoria(Long produtoId, Long categoriaId){
+        Produto produto = service.getById(produtoId);
 
         produto.getCategorias()
                 .removeIf(c->
-
                         c.getId()
                                 .equals(categoriaId));
 
@@ -147,66 +124,24 @@ public class ProdutoController {
 
     @GetMapping("/existe")
     @ResponseBody
-    public boolean existeNome(
-            @RequestParam String nome,
-            @RequestParam(required = false) Long id) {
-
+    public boolean existeNome(@RequestParam String nome, @RequestParam(required = false) Long id) {
         return service.existeNome(nome, id);
     }
 
     @GetMapping("/{id}/imagens")
     @ResponseBody
-    public List<ImagemProduto> listarImagens(
-            @PathVariable Long id){
+    public List<ImagemProduto> listarImagens(@PathVariable Long id){
 
-        Produto produto =
-                service.getById(id);
+        Produto produto = service.getById(id);
 
         return produto.getImagens();
     }
 
     @GetMapping("/imagem/delete/{id}")
     @ResponseBody
-    public void excluirImagem(
-            @PathVariable Long id){
-
+    public void excluirImagem(@PathVariable Long id){
         imagemRepository.deleteById(id);
     }
-/*
-    @GetMapping("/busca")
-    public String buscarProdutos(
-            @RequestParam(required = false) String termo,
-            @RequestParam(required = false) Long categoriaId,
-            @RequestParam(required = false) Double precoMin,
-            @RequestParam(required = false) Double precoMax,
-            @RequestParam(required = false) Boolean disponivel,
-            @RequestParam(defaultValue = "0") int pagina,
-            @RequestParam(defaultValue = "relevancia") String ordenar,
-            Model model) {
-
-        Page<Produto> produtos = service.buscarProdutos(
-                termo,
-                categoriaId,
-                precoMin,
-                precoMax,
-                disponivel,
-                pagina,
-                ordenar
-        );
-
-        model.addAttribute("produtos", produtos);
-        model.addAttribute("termo", termo);
-        model.addAttribute("categoriaId", categoriaId);
-        model.addAttribute("precoMin", precoMin);
-        model.addAttribute("precoMax", precoMax);
-        model.addAttribute("disponivel", disponivel);
-        model.addAttribute("ordenar", ordenar);
-
-        model.addAttribute("categorias",
-                categoriaService.listarAtivas());
-
-        return "produtos/busca";
-    }*/
 
 
 }

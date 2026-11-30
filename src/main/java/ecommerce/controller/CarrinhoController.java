@@ -23,14 +23,11 @@ public class CarrinhoController {
     @GetMapping
     public ResponseEntity<List<CarrinhoItemResponse>> visualizarCarrinho(Authentication authentication) {
 
-        if (authentication == null ||
-                !authentication.isAuthenticated()) {
-
+        if (authentication == null || !authentication.isAuthenticated()) {
             return ResponseEntity.status(401).build();
         }
 
-        Carrinho carrinho =
-                service.buscarCarrinho(authentication.getName());
+        Carrinho carrinho = service.buscarCarrinho(authentication.getName());
 
         List<CarrinhoItemResponse> resposta =
                 carrinho.getItens()
@@ -56,11 +53,7 @@ public class CarrinhoController {
             return ResponseEntity.status(401).build();
         }
 
-        service.adicionarProduto(
-                authentication.getName(),
-                produtoId,
-                quantidade
-        );
+        service.adicionarProduto(authentication.getName(), produtoId, quantidade);
 
         return ResponseEntity.ok().build();
     }
@@ -68,11 +61,7 @@ public class CarrinhoController {
     @PatchMapping("/item/{itemId}")
     public ResponseEntity<Void> alterarQuantidade(Authentication authentication, @PathVariable Long itemId, @RequestParam Integer quantidade) {
 
-        service.alterarQuantidade(
-                authentication.getName(),
-                itemId,
-                quantidade
-        );
+        service.alterarQuantidade(authentication.getName(), itemId, quantidade);
 
         return ResponseEntity.ok().build();
     }
@@ -80,21 +69,14 @@ public class CarrinhoController {
     @DeleteMapping("/item/{itemId}")
     public ResponseEntity<Void> removerItem(Authentication authentication, @PathVariable Long itemId) {
 
-        service.removerItem(
-                authentication.getName(),
-                itemId
-        );
+        service.removerItem(authentication.getName(), itemId);
 
         return ResponseEntity.ok().build();
     }
 
     @DeleteMapping
     public ResponseEntity<Void> esvaziarCarrinho(Authentication authentication) {
-
-        service.esvaziarCarrinho(
-                authentication.getName()
-        );
-
+        service.esvaziarCarrinho(authentication.getName());
         return ResponseEntity.ok().build();
     }
 }

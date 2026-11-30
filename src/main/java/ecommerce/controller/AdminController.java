@@ -25,11 +25,13 @@ public class AdminController {
         this.pedidoService = pedidoService;
     }
 
+    //Requisição da Tela de Admin
     @GetMapping("/admin")
     public String admin() {
         return "redirect:/admin/produtos";
     }
 
+    //Requisição dos filtros de Pedidos
     @GetMapping("/admin/pedidos")
     public String pedidos(
             @RequestParam(required = false) String busca,
@@ -84,6 +86,7 @@ public class AdminController {
         }
     }
 
+    //Requisição para alterar status de determinado pedido
     @PostMapping("/admin/pedidos/{id}/status")
     @ResponseBody
     public ResponseEntity<Map<String, String>> atualizarStatus(@PathVariable Long id, @RequestParam String novoStatus) {
@@ -103,28 +106,6 @@ public class AdminController {
             return ResponseEntity.badRequest().body(Map.of(
                     "erro", e.getMessage()
             ));
-        }
-    }
-
-    private String montarRedirect(String busca, String status, String dataInicio, String dataFim, String precoMin, String precoMax, int pagina) {
-
-        StringBuilder url = new StringBuilder("redirect:/admin/pedidos?");
-        url.append("pagina=").append(Math.max(pagina, 0));
-
-        adicionarParametro(url, "busca", busca);
-        adicionarParametro(url, "status", status);
-        adicionarParametro(url, "dataInicio", dataInicio);
-        adicionarParametro(url, "dataFim", dataFim);
-        adicionarParametro(url, "precoMin", precoMin);
-        adicionarParametro(url, "precoMax", precoMax);
-
-        return url.toString();
-    }
-
-    private void adicionarParametro(StringBuilder url, String nome, String valor) {
-
-        if (valor != null && !valor.isBlank()) {
-            url.append("&").append(nome).append("=").append(java.net.URLEncoder.encode(valor, java.nio.charset.StandardCharsets.UTF_8));
         }
     }
 }
