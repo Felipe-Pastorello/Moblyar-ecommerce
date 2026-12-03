@@ -178,28 +178,15 @@
                     </td>
 
                     <td>
-                        <div class="pedido-trilha"
-                             th:attr="data-status=${p.status.name()},data-url=@{/admin/pedidos/{id}/status(id=${p.id})}">
-
+                        <div class="pedido-trilha" th:attr="data-status=${p.status.name()},data-url=@{/admin/pedidos/{id}/status(id=${p.id})}">
                             <th:block th:if="${p.status.name() == 'PENDENTE' or p.status.name() == 'PAGO' or p.status.name() == 'ENVIADO' or p.status.name() == 'ENTREGUE'}">
-                                <button type="button"
-                                        class="btn btn-sm btn-outline-secondary pedido-seta"
-                                        data-direcao="-1"
-                                        aria-label="Retroceder etapa"
-                                        th:disabled="${p.status.name() == 'PENDENTE'}">
+                                <button type="button" class="btn btn-sm btn-outline-secondary pedido-seta" data-direcao="-1" aria-label="Retroceder etapa" th:disabled="${p.status.name() == 'PENDENTE'}">
                                     <i class="bi bi-chevron-left"></i>
                                 </button>
-                                <button type="button"
-                                        class="btn btn-sm btn-outline-danger pedido-seta"
-                                        data-direcao="1"
-                                        aria-label="Avançar etapa"
-                                        th:disabled="${p.status.name() == 'ENTREGUE'}">
+                                <button type="button" class="btn btn-sm btn-outline-danger pedido-seta" data-direcao="1" aria-label="Avançar etapa" th:disabled="${p.status.name() == 'ENTREGUE'}">
                                     <i class="bi bi-chevron-right"></i>
                                 </button>
-                                <button type="button"
-                                        class="btn btn-sm btn-outline-danger pedido-cancelar"
-                                        data-status-destino="CANCELADO"
-                                        title="Cancelar pedido">
+                                <button type="button" class="btn btn-sm btn-outline-danger pedido-cancelar" data-status-destino="CANCELADO" title="Cancelar pedido">
                                     <i class="bi bi-x-circle"></i>
                                 </button>
                             </th:block>

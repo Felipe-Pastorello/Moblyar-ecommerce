@@ -28,11 +28,12 @@
                         <div th:if="${erro}" class="alert alert-danger" th:text="${erro}">
                         </div>
                         <form th:action="@{/cadastro}" th:object="${usuario}" method="post">
-                            <div class="mb-3">
+                            <div class="mb-2">
                                 <label class="form-label">
                                     Nome completo
                                 </label>
-                                <input type="text" th:field="*{nome}" class="form-control" placeholder="John Doe" required>
+                                <input type="text" th:field="*{nome}" class="form-control" placeholder="John Doe" pattern="[A-Za-z0-9]+" required>
+                                <span style="font-size: 10px">*Utilize apenas números e letras</span>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">
