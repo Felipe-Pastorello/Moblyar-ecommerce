@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-
     // QUANTIDADE
     const btnDiminuir = document.getElementById("btnDiminuir");
     const btnAumentar = document.getElementById("btnAumentar");

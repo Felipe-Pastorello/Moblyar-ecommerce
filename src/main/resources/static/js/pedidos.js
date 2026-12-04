@@ -27,26 +27,15 @@ function atualizarTrilha(trilha, novoStatus) {
     const indice = etapasPedido.indexOf(novoStatus);
 
     trilha.innerHTML = `
-        <button type="button"
-                class="btn btn-sm btn-outline-secondary pedido-seta"
-                data-direcao="-1"
-                aria-label="Retroceder etapa"
-                ${indice === 0 ? "disabled" : ""}>
+        <button type="button" class="btn btn-sm btn-outline-secondary pedido-seta" data-direcao="-1" aria-label="Retroceder etapa" ${indice === 0 ? "disabled" : ""}>
             <i class="bi bi-chevron-left"></i>
         </button>
 
-        <button type="button"
-                class="btn btn-sm btn-outline-danger pedido-seta"
-                data-direcao="1"
-                aria-label="Avançar etapa"
-                ${indice === etapasPedido.length - 1 ? "disabled" : ""}>
+        <button type="button" class="btn btn-sm btn-outline-danger pedido-seta" data-direcao="1" aria-label="Avançar etapa" ${indice === etapasPedido.length - 1 ? "disabled" : ""}>
             <i class="bi bi-chevron-right"></i>
         </button>
 
-        <button type="button"
-                class="btn btn-sm btn-outline-danger pedido-cancelar"
-                data-status-destino="CANCELADO"
-                title="Cancelar pedido">
+        <button type="button" class="btn btn-sm btn-outline-danger pedido-cancelar" data-status-destino="CANCELADO" title="Cancelar pedido">
             <i class="bi bi-x-circle"></i>
         </button>
     `;

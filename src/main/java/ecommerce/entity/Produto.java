@@ -18,6 +18,7 @@ public class Produto {
 
     private String nome;
 
+    @Column(columnDefinition = "TEXT")
     private String descricao;
 
     private Double preco;
