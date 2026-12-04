@@ -23,26 +23,26 @@
                             Insira suas credenciais para acessar sua conta.
                         </p>
 
-                        <!-- ERRO -->
+                        <!-- Erro -->
                         <div th:if="${param.erro}" class="alert alert-danger">
                             E-mail ou senha inválidos.
                         </div>
 
-                        <!-- CADASTRO REALIZADO -->
+                        <!-- Cadastro Realizado -->
                         <div th:if="${param.cadastro}" class="alert alert-success">
                             Cadastro realizado com sucesso.
                         </div>
                         <form th:action="@{/login}" method="post">
                             <div class="mb-3">
                                 <label class="form-label">
-                                    Email
+                                    Email*
                                 </label>
                                 <input type="email" name="username" class="form-control" placeholder="your@email.com" required>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label">
-                                    Senha
+                                    Senha*
                                 </label>
                                 <input type="password" name="password" class="form-control" placeholder="••••••••" required>
                             </div>

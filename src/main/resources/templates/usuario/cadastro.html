@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro - Moblyar</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" th:href="@{/css/body.css}">
 </head>
 
@@ -30,26 +31,26 @@
                         <form th:action="@{/cadastro}" th:object="${usuario}" method="post">
                             <div class="mb-2">
                                 <label class="form-label">
-                                    Nome completo
+                                    Nome completo*
                                 </label>
                                 <input type="text" th:field="*{nome}" class="form-control" placeholder="John Doe" pattern="[A-Za-z0-9]+" required>
                                 <span style="font-size: 10px">*Utilize apenas números e letras</span>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">
-                                    Email
+                                    Email*
                                 </label>
                                 <input type="email" th:field="*{email}" class="form-control" placeholder="your@email.com" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">
-                                    Senha
+                                    Senha*
                                 </label>
                                 <input type="password" th:field="*{senha}" class="form-control" placeholder="••••••••" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">
-                                    Confirmar senha
+                                    Confirmar senha*
                                 </label>
                                 <input type="password" name="confirmarSenha" class="form-control" placeholder="••••••••" required>
                             </div>
