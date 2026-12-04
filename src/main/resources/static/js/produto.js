@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // QUANTIDADE
+    // Quantidade
     const btnDiminuir = document.getElementById("btnDiminuir");
     const btnAumentar = document.getElementById("btnAumentar");
     const quantidadeElement = document.getElementById("quantidade");
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarQuantidade();
 
 
-    // ADICIONAR AO CARRINHO
+    // Adicionar ao Carrinho
     const formAdicionarCarrinho = document.getElementById("formAdicionarCarrinho");
 
     if (!formAdicionarCarrinho) {
@@ -64,15 +64,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         'meta[name="_csrf"]'
                     )?.content;
 
-
                 const csrfHeader =
                     document.querySelector(
                         'meta[name="_csrf_header"]'
                     )?.content;
 
-
                 const headers = {};
-
 
                 if (csrfToken && csrfHeader) {
 
@@ -81,15 +78,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-
-                // DADOS DO FORMULÁRIO
+                // Dados do Formulário
                 const formData =
                     new FormData(
                         formAdicionarCarrinho
                     );
 
-
-                // ADICIONAR PRODUTO
+                // Adicionar Produto
                 const response = await fetch(
                     formAdicionarCarrinho.action,
                     {
@@ -99,24 +94,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 );
 
-                // USUÁRIO NÃO LOGADo
+                // Usuário sem conta
                 if (response.status === 401) {
-
                     window.location.href = "/login";
-
                     return;
                 }
 
                 if (!response.ok) {
-
                     throw new Error(
                         `Não foi possível adicionar o produto. Status: ${response.status}`
                     );
 
                 }
 
-
-                // ABRIR CARRINHO
+                // Abrir carrinho
                 const offcanvas = document.getElementById("carrinhoOffcanvas");
 
                 if (offcanvas) {
@@ -134,15 +125,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
             } finally {
-
                 botao.disabled = false;
-
             }
 
         }
     );
 
-    // GALERIA DE IMAGENS
+    // Galeria de Imagens
     const imagemPrincipal = document.getElementById("imagemPrincipal");
 
     const miniaturas = document.querySelectorAll(".miniatura-interativa");

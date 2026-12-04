@@ -1,4 +1,3 @@
-
 const etapasPedido = [
     "PENDENTE",
     "PAGO",
@@ -117,6 +116,7 @@ async function enviarAtualizacao(trilha, novoStatus) {
     }
 }
 
+//Altera status do pedido
 document.querySelectorAll(".pedido-trilha").forEach(trilha => {
 
     trilha.addEventListener("click", async event => {

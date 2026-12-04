@@ -427,9 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ADICIONAR PRODUTO
-    const formAdicionarCarrinho =
-        document.getElementById("formAdicionarCarrinho");
-
+    const formAdicionarCarrinho = document.getElementById("formAdicionarCarrinho");
 
     if (formAdicionarCarrinho && !formAdicionarCarrinho.dataset.listenerAdicionado) {
 
